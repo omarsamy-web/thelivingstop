@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "story": { "type": "brand-story", "settings": { "kicker": "About us", "heading": "True luxury begins with humanity.", "copy": "The Living Stop is a cause driven fashion brand creates premium essentials with purpose on a simple belief: true luxury begins with humanity. Designed to last, crafted with care, and inspired by a simple idea: stop, notice, and remember the lives around us." } }
+  },
+  "order": ["story"]
+}

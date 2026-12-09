@@ -1,0 +1,7 @@
+{% liquid
+  assign demo_products = 'hand-stitched-polo|The Hand-Stitched Polo|$1,499|hand-stitched-polo|Polo|Black|Unisex fit~hand-stitched-round-tee|The Hand-Stitched Round Tee|$1,199|hand-stitched-round-tee|T-Shirt|Black|Unisex fit~stitched-tee|The Stitched Tee|$850|stitched-tee|T-Shirt|Black|Unisex fit' | split: '~'
+  assign product_limit = limit | default: 24
+%}
+{% for item in demo_products limit: product_limit %}
+  {% render 'demo-product-card', item: item %}
+{% endfor %}

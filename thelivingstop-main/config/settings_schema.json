@@ -1,0 +1,19 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "THELIVINGSTOP",
+    "theme_version": "1.1.0",
+    "theme_author": "OpenAI Codex",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev/docs/storefronts/themes"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "color", "id": "brand_red", "label": "Full-stop red", "default": "#BF0404" },
+      { "type": "color", "id": "brand_black", "label": "Brand black", "default": "#050505" },
+      { "type": "color", "id": "brand_white", "label": "Crisp white", "default": "#FAFAF7" }
+    ]
+  }
+]

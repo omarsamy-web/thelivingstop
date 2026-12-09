@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "hero": { "type": "hero" },
+    "trends": {
+      "type": "trend-shortcuts",
+      "settings": { "heading": "Shop the edit." },
+      "blocks": {
+        "new-in": { "type": "shortcut", "settings": { "title": "New In", "link": "/collections/new-in", "asset_name": "matching-outfits-1.jpg" } },
+        "t-shirts": { "type": "shortcut", "settings": { "title": "T-Shirts", "link": "/collections/t-shirts", "asset_name": "white-tee-male-1.jpg" } },
+        "polos": { "type": "shortcut", "settings": { "title": "Polos", "link": "/collections/polos", "asset_name": "black-polo-1.jpg" } },
+        "handmade": { "type": "shortcut", "settings": { "title": "Handmade Details", "link": "/collections/all", "asset_name": "hand-stitched-round-tee-1.jpg" } }
+      },
+      "block_order": ["new-in", "t-shirts", "polos", "handmade"]
+    },
+    "showcase": {
+      "type": "product-showcase",
+      "settings": { "kicker": "New in", "heading": "Made to move.", "limit": 4, "button_label": "Shop new in", "button_link": "/collections/new-in" }
+    },
+    "campaign": { "type": "editorial-campaign" },
+    "categories": {
+      "type": "featured-collections",
+      "settings": { "heading": "Streetwear, simplified." },
+      "blocks": {
+        "t-shirts": { "type": "collection", "settings": { "title": "T-Shirts", "note": "Heavy cotton. Everyday motion.", "link": "/collections/t-shirts", "asset_name": "white-tee-male-1.jpg" } },
+        "polos": { "type": "collection", "settings": { "title": "Polos", "note": "Clean structure. Easy presence.", "link": "/collections/polos", "asset_name": "black-polo-1.jpg" } },
+        "handmade": { "type": "collection", "settings": { "title": "Handmade Details", "note": "Crafted slowly. Made to last.", "link": "/collections/all", "asset_name": "hand-stitched-round-tee-1.jpg" } }
+      },
+      "block_order": ["t-shirts", "polos", "handmade"]
+    },
+    "colours": {
+      "type": "shop-by-colour",
+      "blocks": {
+        "black": { "type": "colour", "settings": { "title": "Pitch Black", "color": "#050505", "link": "/collections/all" } },
+        "red": { "type": "colour", "settings": { "title": "Full Stop Red", "color": "#BF0404", "link": "/collections/all" } }
+      },
+      "block_order": ["black", "red"]
+    },
+    "mission": { "type": "mission-band" },
+    "community": { "type": "community-grid" }
+  },
+  "order": ["hero", "trends", "showcase", "campaign", "categories", "colours", "mission", "community"]
+}

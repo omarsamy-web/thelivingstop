@@ -1,0 +1,86 @@
+<aside class="cart-drawer" id="CartDrawer" aria-hidden="true" data-cart-drawer>
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <header class="cart-drawer__header">
+      <div>
+        <p class="eyebrow">Your cart</p>
+        <h2>Your cart</h2>
+      </div>
+      <button class="icon-button" type="button" data-cart-close aria-label="Close cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="cart-drawer__items" data-cart-items>
+      {% if cart.item_count == 0 %}
+        <p class="cart-drawer__empty">Your cart is empty.</p>
+      {% else %}
+        {% for item in cart.items %}
+          {% liquid
+            assign cart_image = item.image | default: item.product.featured_image
+            assign cart_fallback = 'black-tee-male-1.jpg'
+            case item.product.handle
+              when 'hand-stitched-polo'
+                assign cart_fallback = 'hand-stitched-polo-1.jpg'
+              when 'hand-stitched-round-tee'
+                assign cart_fallback = 'hand-stitched-round-tee-1.jpg'
+              when 'stitched-tee'
+                assign cart_fallback = 'stitched-tee-1.jpg'
+              when 'life-period-tee-black', 'basic-black-tee-female'
+                assign cart_fallback = 'black-tee-male-1.jpg'
+              when 'life-period-tee-white', 'basic-white-tee-female'
+                assign cart_fallback = 'white-tee-male-1.jpg'
+              when 'concrete-gray-tee-male', 'concrete-gray-tee-female'
+                assign cart_fallback = 'gray-tee-male-1.jpg'
+              when 'babyblue-tee-male', 'babyblue-tee-female'
+                assign cart_fallback = 'babyblue-tee-male-1.jpg'
+              when 'black-polo-unisex'
+                assign cart_fallback = 'black-polo-unisex-1.jpg'
+              when 'gray-polo-female'
+                assign cart_fallback = 'gray-polo-female-1.jpg'
+              when 'matching-living-fit'
+                assign cart_fallback = 'matching-fit-1.jpg'
+              when 'white-basic-unisex'
+                assign cart_fallback = 'white-basic-unisex-1.jpg'
+              when 'stitches-handmade-detail'
+                assign cart_fallback = 'stitches-handmade-1.jpg'
+            endcase
+          %}
+          <div class="cart-item" data-line="{{ forloop.index }}">
+            <a href="{{ item.url }}" class="cart-item__image">
+              {% if cart_image %}
+                {{ cart_image | image_url: width: 180 | image_tag: widths: '90,140,180', alt: item.product.title, loading: 'lazy' }}
+              {% else %}
+                <img src="{{ cart_fallback | asset_url }}" alt="{{ item.product.title | escape }}" loading="lazy">
+              {% endif %}
+            </a>
+            <div class="cart-item__content">
+              <a href="{{ item.url }}">{{ item.product.title }}</a>
+              <span>{{ item.variant.title }}</span>
+              <div class="cart-item__controls">
+                <button type="button" data-cart-qty="-1" aria-label="Decrease quantity">-</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" data-cart-qty="1" aria-label="Increase quantity">+</button>
+                <button type="button" data-cart-remove>Remove</button>
+              </div>
+            </div>
+            <strong>{{ item.final_line_price | money }}</strong>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <footer class="cart-drawer__footer">
+      <p class="cart-drawer__status" data-cart-status role="status" aria-live="polite"></p>
+      <p>Wear well. Give back.</p>
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <strong>{{ cart.total_price | money }}</strong>
+      </div>
+      <small>Shipping and taxes calculated at checkout.</small>
+      {% render 'checkout-reassurance' %}
+      <form action="{{ routes.cart_url }}" method="post" class="checkout-terms-form" data-checkout-terms-form>
+        {% render 'checkout-terms' %}
+        <button class="tls-button tls-button--primary" type="submit" name="checkout" data-checkout-submit>Checkout</button>
+      </form>
+    </footer>
+  </div>
+</aside>
